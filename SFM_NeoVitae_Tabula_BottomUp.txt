@@ -1,0 +1,164 @@
+-- Updated 2026-12-02
+-- This SuperFactoryManager program will maintain a stock of 64 of each type of tabula
+-- This version of the script makes the smallest ones first.
+
+NAME "Ara Vitae Tabulae - BottomUp"
+
+-- tabula_rasa 1000mB
+-- tabula_robur 2000mB
+-- tabula_animata 5000mB
+-- tabula_spiritus 15000mB
+-- tabula_aetherea 30000mB
+
+-- Run SFM Inventory Cable from the underside of the Ara Vitae (altar) down to the floor.
+-- Connect three inventories (barrels, chest, etc.) and the factory block to the cable.
+-- Name the inventories with the label gun as InputChest, OutputChest and Variable
+-- Put signs on them since the label gun labels can only be seen while you're holding the label gun!
+-- Name the Ara Vitae (altar), Altar
+-- Right-click the Factory Manager to push the labels into the Factory Manager.
+-- InputChest needs 5 quartz_block, plus your stock of Deepslate (not cobbled deepslate).
+-- Make sure the Factory Manager has a Program Disk
+-- Click edit and paste this entire script in.  Click Done.
+-- Put a lever on the Factory Manager.  Pull the lever, Kronk!  It needs to be ON for the program to run.
+-- Feed the altar!
+
+-- NOTES
+-- The program can't determine the tier of the altar, so you'll need to remove the sections for the ones you can't yet craft.  If you don't, it will still try to craft them, the tabula will get as high as it can, then just sit there.  I have marked which bits to remove.
+-- If you turn the program off while it's crafting, it will NOT remove whatever is currently in the altar!
+-- Dreadful dirt and some Spike Traps underneath the altar are a great way to get EV before you have the Well of Suffering.
+-- Once you have the Well of Suffering, put Witches in there and give them name tags.  The Well of Suffering will not kill them and the name tags will prevent them despawning.  Poor witches :(
+
+-- Program begins
+EVERY 20 ticks do
+
+-- Is the lever turned on?
+IF redstone ge 2 then
+
+-- tabula_rasa
+IF Altar slot 0 HAS > 1000 fluid:neovitae:essentia_vitae_source
+and OutputChest HAS < 64 item:neovitae:tabula_rasa
+and Altar HAS <= 0 item:: THEN
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 5 to InputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM InputChest
+OUTPUT 1 to Variable
+FORGET
+INPUT item:minecraft:deepslate FROM InputChest
+OUTPUT 1 to Altar
+END
+
+-- tabula_robur
+IF Altar slot 0 HAS > 3000 fluid:neovitae:essentia_vitae_source
+and OutputChest HAS < 64 item:neovitae:tabula_robur
+and Altar HAS <= 0 item:: THEN
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 5 to InputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM InputChest
+OUTPUT 2 to Variable
+FORGET
+INPUT item:minecraft:deepslate FROM InputChest
+OUTPUT 1 to Altar
+END
+
+-- tabula_animata
+-- remove this section until your altar is Tier 2
+IF Altar slot 0 HAS > 8000 fluid:neovitae:essentia_vitae_source
+and OutputChest HAS < 64 item:neovitae:tabula_animata
+and Altar HAS <= 0 item:: THEN
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 5 to InputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM InputChest
+OUTPUT 3 to Variable
+FORGET
+INPUT item:minecraft:deepslate FROM InputChest
+OUTPUT 1 to Altar
+END
+
+-- tabula_spiritus
+-- remove this section until your altar is Tier 3
+IF Altar slot 0 HAS > 23000 fluid:neovitae:essentia_vitae_source
+and OutputChest HAS < 64 item:neovitae:tabula_spiritus
+and Altar HAS <= 0 item:: THEN
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 5 to InputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM InputChest
+OUTPUT 4 to Variable
+FORGET
+INPUT item:minecraft:deepslate FROM InputChest
+OUTPUT 1 to Altar
+END
+
+-- tabula_aetherea
+-- remove this section until your altar is Tier 4
+IF Altar slot 0 HAS > 23000 fluid:neovitae:essentia_vitae_source
+and OutputChest HAS < 64 item:neovitae:tabula_aetherea
+and Altar HAS <= 0 item:: THEN
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 5 to InputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM InputChest
+OUTPUT 5 to Variable
+FORGET
+INPUT item:minecraft:deepslate FROM InputChest
+OUTPUT 1 to Altar
+END
+
+-- We should be cooking something by now.
+-- Now we check if what we ordered is ready.
+-- No need to remove any of the stuff below.
+
+IF Variable HAS = 5 quartz_block THEN
+IF Altar HAS = 1 tabula_aetherea THEN
+INPUT item:neovitae:tabula_aetherea FROM Altar
+OUTPUT 1 to OutputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 5 to InputChest
+END
+END
+
+IF Variable HAS = 4 quartz_block THEN
+IF Altar HAS = 1 tabula_spiritus THEN
+INPUT item:neovitae:tabula_spiritus FROM Altar
+OUTPUT 1 to OutputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 4 to InputChest
+END
+END
+
+IF Variable HAS = 3 quartz_block THEN
+IF Altar HAS = 1 tabula_animata THEN
+INPUT item:neovitae:tabula_animata FROM Altar
+OUTPUT 1 to OutputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 3 to InputChest
+END
+END
+
+IF Variable HAS = 2 quartz_block THEN
+IF Altar HAS = 1 tabula_robur THEN
+INPUT item:neovitae:tabula_robur FROM Altar
+OUTPUT 1 to OutputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 2 to InputChest
+END
+END
+
+IF Variable HAS = 1 quartz_block THEN
+IF Altar HAS = 1 tabula_rasa THEN
+INPUT item:neovitae:tabula_rasa FROM Altar
+OUTPUT 1 to OutputChest
+FORGET
+INPUT item:minecraft:quartz_block FROM Variable
+OUTPUT 1 to InputChest
+END
+END
+END
+END
